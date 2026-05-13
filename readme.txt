@@ -13,7 +13,7 @@ Este proyecto automatiza pruebas funcionales sobre los servicios REST de DemoBla
 
 ******Instalación y ejecución
 1. Clonar repositorio
-git clone URL_DEL_REPOSITORIO//modificar
+git clone https://github.com/Celeroldan/demoblaze-api-test
 2. Abrir el proyecto
 
 Abrir el proyecto en IntelliJ IDEA o Visual Studio Code.
