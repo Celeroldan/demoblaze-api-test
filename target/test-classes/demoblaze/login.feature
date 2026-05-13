@@ -2,21 +2,69 @@ Feature: Pruebas de Login en DemoBlaze
 
   Background:
     * url 'https://api.demoblaze.com'
-    * def user = 'croldan'
-    * def pass = 'calidad1'
 
   Scenario: Usuario y contraseña correctos
-    Given path 'login'
-    And request { username: '#(user)', password: '#(pass)' }
+
+    * def dynamicUser = 'user' + java.lang.System.currentTimeMillis()
+    * def dynamicPass = 'calidad1'
+
+    # signup
+    Given path 'signup'
+    And request
+    """
+    {
+      "username": "#(dynamicUser)",
+      "password": "#(dynamicPass)"
+    }
+    """
     When method post
     Then status 200
-    # si el login es correcto debe venir un Auth_token
-    * match response.Auth_token == '#string'
+
+    # login correcto
+    Given path 'login'
+    And request
+    """
+    {
+      "username": "#(dynamicUser)",
+      "password": "#(dynamicPass)"
+    }
+    """
+    When method post
+    Then status 200
+
+    * print response
+
+    * assert response.contains('Auth_token:')
 
   Scenario: Usuario y contraseña incorrectos
-    Given path 'login'
-    And request { username: '#(user)', password: 'claveMala' }
+
+    * def dynamicUser = 'user' + java.lang.System.currentTimeMillis()
+    * def dynamicPass = 'calidad1'
+
+    # crear usuario válido
+    Given path 'signup'
+    And request
+    """
+    {
+      "username": "#(dynamicUser)",
+      "password": "#(dynamicPass)"
+    }
+    """
     When method post
     Then status 200
-    # aquí esperamos el mensaje de error
+
+    # password incorrecta
+    Given path 'login'
+    And request
+    """
+    {
+      "username": "#(dynamicUser)",
+      "password": "claveIncorrecta"
+    }
+    """
+    When method post
+    Then status 200
+
+    * print response
+
     * match response.errorMessage == 'Wrong password.'

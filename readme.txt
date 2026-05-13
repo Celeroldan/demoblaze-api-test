@@ -2,36 +2,44 @@
 
 Este proyecto automatiza pruebas funcionales sobre los servicios REST de DemoBlaze, utilizando el framework Karate y Maven.
 
-***Requisitos
+******Tecnologías utilizadas
 
 - Java 17
-- Maven instalado
-- Conexión a internet
+- Maven 3.9+
+- Karate Framework 1.4.0
+- JUnit 5
+- REST API Testing
+- Git / GitHub
 
-***Ejecución de pruebas
+******Instalación y ejecución
+1. Clonar repositorio
+git clone URL_DEL_REPOSITORIO//modificar
+2. Abrir el proyecto
 
-1. Clonar el repositorio:
-   git clone https://github.com/Celeroldan/demoblaze-api-test.git
+Abrir el proyecto en IntelliJ IDEA o Visual Studio Code.
 
-2. Navegar al proyecto:
-   cd demoblaze-api-test
+3. Verificar Java y Maven
+Verificar Java
+java -version
+Verificar Maven
+mvn -versión
 
-3. Ejecutar las pruebas:
-   mvn test
+******Ejecutar pruebas
 
-4. Ver resultados:
-   - En consola
-   - En el reporte HTML: target/karate-reports/index.html
+Desde la raíz del proyecto ejecutar:
 
-***Escenarios cubiertos
+mvn clean test
+Resultado esperado: BUILD SUCCESS
 
-- Registro de nuevo usuario (/signup)
-- Registro de usuario duplicado (/signup)
-- Login exitoso (/login)
-- Login fallido (/login)
+******Reportes
 
-***Tecnologías utilizadas
+Karate genera reportes HTML automáticos en:target/karate-reports/
+Reporte principal: target/karate-reports/karate-summary.html
+Abrir el archivo HTML en navegador para visualizar resultados.
 
-- Karate 1.4.1
-- Maven Surefire Plugin 3.0.0-M7
-- Java 17
+*************Hallazgos importantes
+La API de DemoBlaze devuelve código HTTP 200 incluso en errores funcionales.
+Algunas respuestas exitosas retornan strings en lugar de JSON.
+Signup exitoso retorna string vacío serializado.
+Login exitoso retorna un token en formato string.
+Los escenarios fueron adaptados al comportamiento real de la API.

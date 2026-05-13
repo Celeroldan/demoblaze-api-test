@@ -4,23 +4,37 @@ Feature: Pruebas de Signup en DemoBlaze
     * url 'https://api.demoblaze.com'
 
   Scenario: Crear un nuevo usuario
+
     * def newUser = 'user' + java.lang.System.currentTimeMillis()
-    * def pass = 'calidad1'
+
     Given path 'signup'
-    And request { username: '#(newUser)', password: '#(pass)' }
+    And request
+    """
+    {
+      "username": "#(newUser)",
+      "password": "calidad1"
+    }
+    """
     When method post
     Then status 200
-    # cuando el alta es correcta, el body es string vacío
-    * match response == ""
+
+    * print response
+
+    * assert response.trim() == '""'
 
   Scenario: Intentar crear usuario existente
-    * def existingUser = 'croldan'
-    * def pass = 'calidad1'
+
     Given path 'signup'
-    And request { username: '#(existingUser)', password: '#(pass)' }
+    And request
+    """
+    {
+      "username": "croldan",
+      "password": "calidad1"
+    }
+    """
     When method post
     Then status 200
-    # esperamos mensaje de usuario ya existente
+
+    * print response
+
     * match response.errorMessage == 'This user already exist.'
-
-
